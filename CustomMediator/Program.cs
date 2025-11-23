@@ -1,7 +1,6 @@
 using CustomMediator.Api.Customers.Endpoints;
 using CustomMediator.Api.Customers.Repositories;
-using CustomMediator.Mediator;
-using System.Reflection;
+using CustomMediator.Mediator.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,28 +10,13 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddMemoryCache();
 
-// -------------------------------------------------------------------------------------------
-
-//builder.Services.AddTransient<IRequestHandler<GetCustomersQuery, List<string>>, GetCustomersQueryHandler>();
-
-var assembly = Assembly.GetExecutingAssembly();
-var handlerTypes = assembly.GetTypes()
-    .Where(t => t.GetInterfaces()
-                 .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IRequestHandler<,>)));
-
-foreach (var type in handlerTypes)
-{
-    foreach (var iface in type.GetInterfaces().Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IRequestHandler<,>)))
-    {
-        builder.Services.AddScoped(iface, type);
-    }
-}
-
-builder.Services.AddScoped<IMediator, Mediator>();
-
-// -------------------------------------------------------------------------------------------
-
+builder.Services.AddMediator();
 builder.Services.AddScoped<ICustomersRepository, CustomersRepository>();
+
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+});
 
 var app = builder.Build();
 
@@ -44,7 +28,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.AddCustomersEndpoints();
+app.UseResponseCompression();
 
+app.AddCustomersEndpoints();
 
 app.Run();

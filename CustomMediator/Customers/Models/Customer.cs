@@ -1,6 +1,6 @@
 ﻿namespace CustomMediator.Api.Customers.Models;
 
-public class Customer
+public sealed class Customer
 {
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;

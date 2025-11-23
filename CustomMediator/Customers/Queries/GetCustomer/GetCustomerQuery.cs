@@ -2,7 +2,7 @@
 using CustomMediator.Api.Customers.Repositories;
 using CustomMediator.Mediator;
 
-namespace CustomMediator.Api.Customers.Queries;
+namespace CustomMediator.Api.Customers.Queries.GetCustomer;
 
 public class GetCustomerQuery : IRequest<Customer>
 {

@@ -2,7 +2,7 @@
 using CustomMediator.Api.Customers.Repositories;
 using CustomMediator.Mediator;
 
-namespace CustomMediator.Api.Customers.Commands;
+namespace CustomMediator.Api.Customers.Commands.UpdateCustomer;
 
 public class UpdateCustomerCommand : IRequest<bool>
 {

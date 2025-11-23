@@ -10,6 +10,12 @@ public interface IRequestHandler<TRequest, TResponse>
 
 public interface IMediator
 {
+    /// <summary>
+    /// Invokes the correct Handle method based on the request type.
+    /// </summary>
+    /// <typeparam name="TResponse"></typeparam>
+    /// <param name="request"></param>
+    /// <returns></returns>
     Task<TResponse> Send<TResponse>(IRequest<TResponse> request);
 }
 
@@ -22,12 +28,22 @@ public class Mediator : IMediator
         _provider = provider;
     }
 
+    /// <summary>
+    /// <inheritdoc/>
+    /// </summary>
+    /// <typeparam name="TResponse"></typeparam>
+    /// <param name="request"></param>
+    /// <returns></returns>
     public async Task<TResponse> Send<TResponse>(IRequest<TResponse> request)
     {
-        var handlerType = typeof(IRequestHandler<,>)
-            .MakeGenericType(request.GetType(), typeof(TResponse));
+        var requestType = request.GetType();                // Query or Command object
+        var responseType = typeof(TResponse);               // Return Type
+        var handlerType = typeof(IRequestHandler<,>);       // Handler Interface
 
-        dynamic handler = _provider.GetService(handlerType);
-        return await handler.Handle((dynamic)request);
+        var handlerImplementation = handlerType
+            .MakeGenericType(requestType, responseType);    // Builds a concrete version of the handler, with given RequestType and ResponseType
+
+        dynamic handlerInstance = _provider.GetService(handlerImplementation);  // Gets the correct handler instance
+        return await handlerInstance.Handle((dynamic)request);                  // Handles the request
     }
 }

@@ -12,6 +12,9 @@ public interface ICustomersRepository
     bool Delete(Guid id);
 }
 
+/// <summary>
+/// Simple in-memory customer repository implementation.
+/// </summary>
 public class CustomersRepository : ICustomersRepository
 {
     private const string CacheKey = "CustomersCache";
@@ -21,13 +24,13 @@ public class CustomersRepository : ICustomersRepository
     {
         _cache = cache;
 
-        // inizializza cache se non presente
+        // If cache does not exist I create it with default data.
         if (!_cache.TryGetValue(CacheKey, out List<Customer> _))
         {
             var initial = new List<Customer>
             {
-                new Customer { Id = Guid.NewGuid(), Name = "Uno" },
-                new Customer { Id = Guid.NewGuid(), Name = "Due" }
+                new Customer { Id = Guid.NewGuid(), Name = "Mario" },
+                new Customer { Id = Guid.NewGuid(), Name = "Luigi" }
             };
             _cache.Set(CacheKey, initial);
         }

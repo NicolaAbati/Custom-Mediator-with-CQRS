@@ -1,7 +1,7 @@
 ﻿using CustomMediator.Api.Customers.Repositories;
 using CustomMediator.Mediator;
 
-namespace CustomMediator.Api.Customers.Commands;
+namespace CustomMediator.Api.Customers.Commands.DeleteCustomer;
 
 public class DeleteCustomerCommand : IRequest<bool>
 {
@@ -10,7 +10,7 @@ public class DeleteCustomerCommand : IRequest<bool>
         Id = id;
     }
 
-    public Guid Id{ get; set; }
+    public Guid Id { get; set; }
 }
 
 public class DeleteCustomerCommandHandler : IRequestHandler<DeleteCustomerCommand, bool>
