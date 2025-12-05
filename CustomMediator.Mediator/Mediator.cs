@@ -5,7 +5,7 @@ public interface IRequest<TResponse> { }
 public interface IRequestHandler<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
 {
-    Task<TResponse> Handle(TRequest request);
+    Task<TResponse?> Handle(TRequest request);
 }
 
 public interface IMediator
@@ -43,7 +43,8 @@ public class Mediator : IMediator
         var handlerImplementation = handlerType
             .MakeGenericType(requestType, responseType);    // Builds a concrete version of the handler, with given RequestType and ResponseType
 
-        dynamic handlerInstance = _provider.GetService(handlerImplementation);  // Gets the correct handler instance
+        dynamic handlerInstance = _provider.GetService(handlerImplementation)   // Gets the correct handler instance
+            ?? throw new InvalidOperationException("Handler was not found");  
         return await handlerInstance.Handle((dynamic)request);                  // Handles the request
     }
 }

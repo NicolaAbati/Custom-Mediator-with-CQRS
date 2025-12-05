@@ -4,27 +4,17 @@ using CustomMediator.Mediator;
 
 namespace CustomMediator.Api.Customers.Commands.AddCustomer;
 
-public class CreateCustomerCommand : IRequest<Guid>
+public class CreateCustomerCommand(Customer customer) : IRequest<Guid>
 {
-    public CreateCustomerCommand(Customer customer)
-    {
-        Customer = customer;
-    }
-
-    public Customer Customer { get; set; }
+    public Customer Customer { get; set; } = customer;
 }
 
-public class AddCustomerCommandHandler : IRequestHandler<CreateCustomerCommand, Guid>
+public class AddCustomerCommandHandler(ICustomersRepository repository) 
+    : IRequestHandler<CreateCustomerCommand, Guid>
 {
-    private readonly ICustomersRepository _repository;
-    public AddCustomerCommandHandler(ICustomersRepository repository)
-    {
-        _repository = repository;
-    }
-
     public Task<Guid> Handle(CreateCustomerCommand request)
     {
-        var customers = _repository.Add(request.Customer);
+        var customers = repository.Add(request.Customer);
         return Task.FromResult(customers.Id);
     }
 }

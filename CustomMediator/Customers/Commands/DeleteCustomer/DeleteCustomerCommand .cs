@@ -3,27 +3,17 @@ using CustomMediator.Mediator;
 
 namespace CustomMediator.Api.Customers.Commands.DeleteCustomer;
 
-public class DeleteCustomerCommand : IRequest<bool>
+public class DeleteCustomerCommand(Guid id) : IRequest<bool>
 {
-    public DeleteCustomerCommand(Guid id)
-    {
-        Id = id;
-    }
-
-    public Guid Id { get; set; }
+    public Guid Id { get; set; } = id;
 }
 
-public class DeleteCustomerCommandHandler : IRequestHandler<DeleteCustomerCommand, bool>
+public class DeleteCustomerCommandHandler(ICustomersRepository repository) 
+    : IRequestHandler<DeleteCustomerCommand, bool>
 {
-    private readonly ICustomersRepository _repository;
-    public DeleteCustomerCommandHandler(ICustomersRepository repository)
-    {
-        _repository = repository;
-    }
-
     public Task<bool> Handle(DeleteCustomerCommand request)
     {
-        var result = _repository.Delete(request.Id);
+        var result = repository.Delete(request.Id);
         return Task.FromResult(result);
     }
 }

@@ -4,26 +4,16 @@ using CustomMediator.Mediator;
 
 namespace CustomMediator.Api.Customers.Commands.UpdateCustomer;
 
-public class UpdateCustomerCommand : IRequest<bool>
+public class UpdateCustomerCommand(Customer customer) : IRequest<bool>
 {
-    public UpdateCustomerCommand(Customer customer)
-    {
-        Customer = customer;
-    }
-    public Customer Customer { get; set; }
+    public Customer Customer { get; set; } = customer;
 }
 
-public class UpdateCustomerCommandHandler : IRequestHandler<UpdateCustomerCommand, bool>
+public class UpdateCustomerCommandHandler(ICustomersRepository repository) : IRequestHandler<UpdateCustomerCommand, bool>
 {
-    private readonly ICustomersRepository _repository;
-    public UpdateCustomerCommandHandler(ICustomersRepository repository)
-    {
-        _repository = repository;
-    }
-
     public Task<bool> Handle(UpdateCustomerCommand request)
     {
-        var result = _repository.Update(request.Customer);
+        var result = repository.Update(request.Customer);
         return Task.FromResult(result);
     }
 }

@@ -4,27 +4,16 @@ using CustomMediator.Mediator;
 
 namespace CustomMediator.Api.Customers.Queries.GetCustomer;
 
-public class GetCustomerQuery : IRequest<Customer>
+public class GetCustomerQuery(Guid requestId) : IRequest<Customer>
 {
-    public GetCustomerQuery(Guid requestId)
-    {
-        Id = requestId;
-    }
-
-    public Guid Id { get; set; }
+    public Guid Id { get; set; } = requestId;
 }
 
-public class GetCustomerQueryHandler : IRequestHandler<GetCustomerQuery, Customer>
+public class GetCustomerQueryHandler(ICustomersRepository repository) : IRequestHandler<GetCustomerQuery, Customer>
 {
-    private readonly ICustomersRepository _repository;
-    public GetCustomerQueryHandler(ICustomersRepository repository)
+    public Task<Customer?> Handle(GetCustomerQuery request)
     {
-        _repository = repository;
-    }
-
-    public Task<Customer> Handle(GetCustomerQuery request)
-    {
-        var customers = _repository.GetById(request.Id);
+        var customers = repository.GetById(request.Id);
         return Task.FromResult(customers);
     }
 }

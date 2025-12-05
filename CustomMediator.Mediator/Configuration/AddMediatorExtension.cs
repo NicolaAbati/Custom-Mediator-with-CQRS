@@ -1,12 +1,16 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using System.Reflection;
 
 namespace CustomMediator.Mediator.Configuration;
 
 public static class AddMediatorExtension
 {
+    /// <summary>
+    /// Adds mediator dependencies to a service collection
+    /// </summary>
+    /// <param name="services"></param>
     public static void AddMediator(this IServiceCollection services)
     {
+        // Using reflection to automatically add all instances of IRequestHandler to the DI Container
         var assemblies = AppDomain.CurrentDomain.GetAssemblies();
 
         var handlerTypes = assemblies
@@ -23,6 +27,7 @@ public static class AddMediatorExtension
             }
         }
 
+        // Adding Mediator Service to the DI Container
         services.AddScoped<IMediator, Mediator>();
     }
 }
