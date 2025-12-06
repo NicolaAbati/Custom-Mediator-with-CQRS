@@ -18,6 +18,7 @@ builder.Services.AddResponseCompression(options =>
     options.EnableForHttps = true;
 });
 
+builder.WebHost.UseUrls("http://0.0.0.0:7121");
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
